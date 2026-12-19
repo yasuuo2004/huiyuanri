@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>会员充值奖励计算中心</title>
+
+    <!-- CSS 设计文件 -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Excel 读取工具 -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- JavaScript 功能文件 -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <!-- 网站标题 -->
+    <header class="top">
+        <div class="brand">
+            <div class="logo">✦</div>
+
+            <div>
+                <h1>会员充值奖励计算中心</h1>
+            </div>
+        </div>
+
+        <div class="tag">
+            安全 · 快速 · 支持 10,000+ 会员
+        </div>
+    </header>
+
+    <p class="intro">
+        上传 Excel 会员数据，系统自动计算每位会员的充值奖励。
+    </p>
+
+
+    <!-- 上传区域 -->
+    <section class="panel">
+
+        <h2 class="section-title">
+            <span class="num">01</span>
+            分类别上传会员数据
+        </h2>
+
+        <p class="intro">
+            三种玩法分别上传对应 Excel 文件。
+        </p>
+
+        <div class="upload-grid">
+
+            <!-- 月初 -->
+            <div class="upload-card">
+
+                <div class="period-icon">🌅</div>
+
+                <h3>月初</h3>
+
+                <div class="rate">奖励 20%</div>
+
+                <p>充值金额 ÷ 90 × 20%</p>
+
+                <label class="file-btn" for="fileStart">
+                    上传月初文件
+                </label>
+
+                <input
+                    id="fileStart"
+                    type="file"
+                    accept=".xlsx,.xls,.csv"
+                >
+
+                <div class="filename" id="nameStart">
+                    尚未选择文件
+                </div>
+
+            </div>
+
+
+            <!-- 月中 -->
+            <div class="upload-card">
+
+                <div class="period-icon">☀️</div>
+
+                <h3>月中</h3>
+
+                <div class="rate">奖励 15%</div>
+
+                <p>充值金额 ÷ 60 × 15%</p>
+
+                <label class="file-btn" for="fileMiddle">
+                    上传月中文件
+                </label>
+
+                <input
+                    id="fileMiddle"
+                    type="file"
+                    accept=".xlsx,.xls,.csv"
+                >
+
+                <div class="filename" id="nameMiddle">
+                    尚未选择文件
+                </div>
+
+            </div>
+
+
+            <!-- 月底 -->
+            <div class="upload-card">
+
+                <div class="period-icon">🌙</div>
+
+                <h3>月底</h3>
+
+                <div class="rate">奖励 10%</div>
+
+                <p>充值金额 ÷ 30 × 10%</p>
+
+                <label class="file-btn" for="fileEnd">
+                    上传月底文件
+                </label>
+
+                <input
+                    id="fileEnd"
+                    type="file"
+                    accept=".xlsx,.xls,.csv"
+                >
+
+                <div class="filename" id="nameEnd">
+                    尚未选择文件
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="rule">
+            <span>支持格式</span>
+            <span class="formula">XLSX / XLS / CSV</span>
+            <span>需要会员帐号和充值金额两列</span>
+        </div>
+
+
+        <!-- 操作按钮 -->
+        <div class="actions">
+
+            <button
+                class="btn primary"
+                id="calculateBtn"
+                disabled
+            >
+                ✦ 开始计算
+            </button>
+
+            <button
+                class="btn secondary"
+                id="resetBtn"
+            >
+                重新上传 / 清空
+            </button>
+
+        </div>
+
+        <div class="status" id="status">
+            请至少上传一种玩法的文件。
+        </div>
+
+    </section>
+
+
+    <!-- 计算结果 -->
+    <section class="panel" id="resultPanel" hidden>
+
+        <div class="result-head">
+
+            <h2 class="section-title">
+                <span class="num">02</span>
+                计算结果
+            </h2>
+
+            <button class="btn primary" id="downloadBtn">
+                ⬇ 下载数据（Excel）
+            </button>
+
+        </div>
+
+
+        <!-- 数据统计 -->
+        <div class="stats">
+
+            <div class="stat">
+                <span>会员记录数</span>
+                <strong id="countStat">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>充值总金额</span>
+                <strong id="depositStat">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>奖励总金额</span>
+                <strong class="green" id="rewardStat">0</strong>
+            </div>
+
+        </div>
+
+
+        <!-- 搜索 -->
+        <div class="result-head">
+
+            <div class="result-description">
+                以下显示计算结果预览。
+                下载文件包含全部记录。
+            </div>
+
+            <input
+                class="search"
+                id="searchInput"
+                placeholder="搜索会员帐号..."
+            >
+
+        </div>
+
+
+        <!-- 结果表格 -->
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>玩法</th>
+                        <th>会员帐号</th>
+                        <th>充值金额</th>
+                        <th>奖励</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- 分页 -->
+        <div class="pagination">
+
+            <span id="pageInfo">
+                显示 0 条
+            </span>
+
+            <div class="pages">
+
+                <button id="prevBtn">
+                    上一页
+                </button>
+
+                <button id="nextBtn">
+                    下一页
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="foot">
+        会员充值奖励计算中心 · 本地浏览器处理文件
+    </div>
+
+</div>
+
+</body>
+</html>
