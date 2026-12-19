@@ -1,0 +1,599 @@
+
+/* =====================================
+   1. 基础设置
+===================================== */
+
+:root {
+     --bg: #18181b;
+    --panel: #2f363f;
+    --line: #263a55;
+
+    --text: #edf4ff;
+    --muted: #91a4bd;
+
+    --blue: #6da8ff;
+    --cyan: #58dfd0;
+    --green: #48d6a0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family:
+        Inter,
+        "Microsoft YaHei",
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            #414190 0,
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 95% 15%,
+            #123b42 0,
+            transparent 30%
+        ),
+        var(--bg);
+
+    padding: 34px 18px;
+}
+
+
+/* =====================================
+   2. 页面整体
+===================================== */
+
+.wrap {
+    max-width: 1120px;
+    margin: auto;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 15px;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #6da8ff,
+        #58dfd0
+    );
+
+    color: #061323;
+    font-size: 24px;
+
+    box-shadow: 0 8px 28px #58dfd033;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.top h1 {
+    font-size: 23px;
+    margin: 4px 0 0;
+}
+
+.tag {
+    border: 1px solid #2d4966;
+    color: #a9c5e8;
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+.intro {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   3. 内容卡片
+===================================== */
+
+.panel {
+    background: linear-gradient(
+        145deg,
+        #122138ed,
+        #0e1a2bed
+    );
+
+    border: 1px solid var(--line);
+    border-radius: 22px;
+
+    padding: 24px;
+
+    box-shadow: 0 18px 55px #0005;
+
+    margin-bottom: 20px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 16px;
+    font-weight: 750;
+
+    margin: 0 0 16px;
+}
+
+.num {
+    width: 25px;
+    height: 25px;
+
+    border-radius: 8px;
+
+    background: #203b5c;
+    color: #8dbbff;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 12px;
+}
+
+
+/* =====================================
+   4. 三种上传卡片
+===================================== */
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    margin-top: 18px;
+}
+
+.upload-card {
+    background: #0b192a;
+
+    border: 1px solid #2b405a;
+    border-radius: 16px;
+
+    padding: 20px;
+
+    text-align: center;
+    min-width: 0;
+}
+
+.upload-card h3 {
+    margin: 7px 0;
+    font-size: 18px;
+}
+
+.period-icon {
+    font-size: 27px;
+}
+
+.upload-card p {
+    color: var(--muted);
+    font-size: 12px;
+
+    margin: 9px 0 16px;
+}
+
+.rate {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #12382f;
+    color: #65dfb0;
+
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.upload-card input {
+    display: none;
+}
+
+.upload-card .file-btn {
+    cursor: pointer;
+}
+
+.file-btn {
+    display: inline-block;
+
+    background: #203b5c;
+    color: #dcecff;
+
+    border: 1px solid #45658a;
+    border-radius: 10px;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.filename {
+    margin-top: 12px;
+
+    color: var(--cyan);
+    font-size: 12px;
+
+    min-height: 30px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   5. 计算公式提示
+===================================== */
+
+.rule {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-top: 17px;
+    padding: 13px 15px;
+
+    border: 1px solid #29435d;
+    background: #0c1a2b;
+
+    border-radius: 12px;
+
+    color: #b7c8dc;
+    font-size: 13px;
+}
+
+.formula {
+    font-weight: 800;
+
+    color: #71e3bd;
+    background: #12382f;
+
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+
+/* =====================================
+   6. 按钮
+===================================== */
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    margin-top: 18px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 11px;
+
+    padding: 12px 19px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.primary {
+    color: #071525;
+
+    background: linear-gradient(
+        100deg,
+        #79b2ff,
+        #60e0cf
+    );
+
+    box-shadow: 0 8px 22px #58dfd02b;
+}
+
+.primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+}
+
+.secondary {
+    color: #d5e5f8;
+
+    background: #1a2d45;
+    border: 1px solid #35516e;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--muted);
+
+    margin-top: 12px;
+    min-height: 17px;
+}
+
+
+/* =====================================
+   7. 统计数据
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.stat {
+    background: #0b192a;
+
+    border: 1px solid #253b55;
+    border-radius: 14px;
+
+    padding: 15px;
+}
+
+.stat span {
+    display: block;
+
+    color: var(--muted);
+    font-size: 11px;
+
+    margin-bottom: 8px;
+}
+
+.stat strong {
+    font-size: 21px;
+    letter-spacing: .2px;
+}
+
+.stat strong.green {
+    color: var(--green);
+}
+
+
+/* =====================================
+   8. 结果表格
+===================================== */
+
+.result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.result-head .section-title {
+    margin: 0;
+}
+
+.result-description {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.search {
+    background: #0a1728;
+
+    border: 1px solid #2b405a;
+
+    color: var(--text);
+
+    padding: 10px 12px;
+
+    border-radius: 10px;
+    outline: none;
+
+    min-width: 220px;
+}
+
+.table-wrap {
+    overflow: auto;
+
+    border: 1px solid #263b55;
+    border-radius: 13px;
+
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    min-width: 570px;
+    font-size: 13px;
+}
+
+thead {
+    background: #1a304a;
+    color: #bcd2ec;
+}
+
+th, td {
+    text-align: left;
+
+    padding: 13px 16px;
+
+    border-bottom: 1px solid #21344c;
+}
+
+th {
+    font-size: 11px;
+    letter-spacing: .4px;
+}
+
+tbody tr:hover {
+    background: #142840;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.money {
+    font-variant-numeric: tabular-nums;
+}
+
+.reward {
+    color: #65dfb0;
+    font-weight: 800;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px;
+}
+
+
+/* =====================================
+   9. 分页
+===================================== */
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--muted);
+    font-size: 12px;
+
+    margin-top: 14px;
+}
+
+.pages {
+    display: flex;
+    gap: 7px;
+}
+
+.pages button {
+    background: #1a2d45;
+    color: #d7e7f8;
+
+    border: 1px solid #35516e;
+    border-radius: 8px;
+
+    padding: 7px 11px;
+    cursor: pointer;
+}
+
+.pages button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   10. 底部
+===================================== */
+
+.foot {
+    text-align: center;
+
+    color: #60758e;
+    font-size: 11px;
+
+    margin: 22px 0;
+}
+
+
+/* =====================================
+   11. 手机适配
+===================================== */
+
+@media(max-width: 720px) {
+
+    .upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    body {
+        padding: 22px 12px;
+    }
+
+    .panel {
+        padding: 17px;
+        border-radius: 17px;
+    }
+
+    .top h1 {
+        font-size: 19px;
+    }
+
+    .tag {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .result-head {
+        align-items: stretch;
+    }
+
+}
